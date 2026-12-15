@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-tokigusuri
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tokigusuripharmapatentgraph.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-tokigusuri")
+  (:iri-base "https://itonami.cloud/ns/tokigusuri-pharma-patent-graph#")
+
+  (class :tokigusuri-pharma-patent-graph/PatentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:tokigusuri-pharma-patent-graph/DomainGovernedArtifact])
+    (:primary-key :tokigusuri-pharma-patent-graph/entityId)
+    (:required [:tokigusuri-pharma-patent-graph/entityId :tokigusuri-pharma-patent-graph/patentId :tokigusuri-pharma-patent-graph/filingDate :tokigusuri-pharma-patent-graph/grantDate :tokigusuri-pharma-patent-graph/claimCount :tokigusuri-pharma-patent-graph/isGranted :tokigusuri-pharma-patent-graph/assigneeName])
+    (:invariant "forall c in DrugCompound: exists p in PatentRecord such that compoundPatentCoverage(c, p) is true")
+    (:meaning "Enforces that every DrugCompound must have at least one associated PatentRecord before a CoverageReport can be generated."))
+
+  (class :tokigusuri-pharma-patent-graph/DrugCompound
+    (:extends [:kotoba/Resource])
+    (:implements [:tokigusuri-pharma-patent-graph/DomainGovernedArtifact])
+    (:primary-key :tokigusuri-pharma-patent-graph/entityId)
+    (:required [:tokigusuri-pharma-patent-graph/entityId :tokigusuri-pharma-patent-graph/compoundId :tokigusuri-pharma-patent-graph/meshTerm :tokigusuri-pharma-patent-graph/therapeuticArea :tokigusuri-pharma-patent-graph/patentCoverageScore :tokigusuri-pharma-patent-graph/isActive])
+    (:invariant "forall m in MeshClassification: m.treeDepth >= 0 and m.treeDepth <= 5")
+    (:meaning "Ensures that MeshClassification tree depth values are consistent and that no classification exceeds the maximum allowed depth."))
+
+  (class :tokigusuri-pharma-patent-graph/SocialSignal
+    (:extends [:kotoba/Resource])
+    (:implements [:tokigusuri-pharma-patent-graph/DomainGovernedArtifact])
+    (:primary-key :tokigusuri-pharma-patent-graph/entityId)
+    (:required [:tokigusuri-pharma-patent-graph/entityId :tokigusuri-pharma-patent-graph/postId :tokigusuri-pharma-patent-graph/platform :tokigusuri-pharma-patent-graph/sentimentScore :tokigusuri-pharma-patent-graph/engagementCount :tokigusuri-pharma-patent-graph/postedAt :tokigusuri-pharma-patent-graph/machineState])
+    (:invariant "forall s in SocialSignal: s.machineState in {'pending', 'analyzing', 'scored', 'archived'}")
+    (:meaning "Guarantees that the machineState property of SocialSignal only transitions through valid states defined in the state_machine.kotoba module."))
+
+  (class :tokigusuri-pharma-patent-graph/CoverageReport
+    (:extends [:kotoba/Resource])
+    (:implements [:tokigusuri-pharma-patent-graph/DomainGovernedArtifact])
+    (:primary-key :tokigusuri-pharma-patent-graph/entityId)
+    (:required [:tokigusuri-pharma-patent-graph/entityId :tokigusuri-pharma-patent-graph/reportId :tokigusuri-pharma-patent-graph/generatedAt :tokigusuri-pharma-patent-graph/compoundCount :tokigusuri-pharma-patent-graph/averageCoverage :tokigusuri-pharma-patent-graph/isComplete])
+    (:invariant "forall d in DatomEmission: d.isVerified = true implies exists p in PatentRecord such that datomEmissionPatent(d, p) is true")
+    (:meaning "Requires that every DatomEmission must be verified before it can be linked to a PatentRecord, preventing unverified facts from entering the"))
+
+  (class :tokigusuri-pharma-patent-graph/DatomEmission
+    (:extends [:kotoba/Resource])
+    (:implements [:tokigusuri-pharma-patent-graph/DomainGovernedArtifact])
+    (:primary-key :tokigusuri-pharma-patent-graph/entityId)
+    (:required [:tokigusuri-pharma-patent-graph/entityId :tokigusuri-pharma-patent-graph/datomId :tokigusuri-pharma-patent-graph/emittedAt :tokigusuri-pharma-patent-graph/txId :tokigusuri-pharma-patent-graph/isVerified :tokigusuri-pharma-patent-graph/sourceMethod])
+    (:invariant "forall c in DrugCompound: c.patentCoverageScore >= 0.0 and c.patentCoverageScore <= 1.0")
+    (:meaning "Constrains the patentCoverageScore property of DrugCompound to a normalized range, ensuring consistent scoring across reports."))
+
+  (class :tokigusuri-pharma-patent-graph/MeshClassification
+    (:extends [:kotoba/Resource])
+    (:implements [:tokigusuri-pharma-patent-graph/DomainGovernedArtifact])
+    (:primary-key :tokigusuri-pharma-patent-graph/entityId)
+    (:required [:tokigusuri-pharma-patent-graph/entityId :tokigusuri-pharma-patent-graph/meshId :tokigusuri-pharma-patent-graph/descriptorName :tokigusuri-pharma-patent-graph/treeDepth :tokigusuri-pharma-patent-graph/isPrimary :tokigusuri-pharma-patent-graph/scopeNote])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A MeSH (Medical Subject Headings) classification node used to categorize drug compounds and patent subject matter."))
+
+  (relation :tokigusuri-pharma-patent-graph/compoundPatentCoverage
+    (:from :tokigusuri-pharma-patent-graph/DrugCompound)
+    (:to :tokigusuri-pharma-patent-graph/PatentRecord)
+    (:foreign-key :tokigusuri-pharma-patent-graph/entityId))
+
+  (relation :tokigusuri-pharma-patent-graph/compoundMeshTerm
+    (:from :tokigusuri-pharma-patent-graph/DrugCompound)
+    (:to :tokigusuri-pharma-patent-graph/MeshClassification)
+    (:foreign-key :tokigusuri-pharma-patent-graph/entityId))
+
+  (relation :tokigusuri-pharma-patent-graph/socialSignalCompound
+    (:from :tokigusuri-pharma-patent-graph/SocialSignal)
+    (:to :tokigusuri-pharma-patent-graph/DrugCompound)
+    (:foreign-key :tokigusuri-pharma-patent-graph/entityId))
+
+  (relation :tokigusuri-pharma-patent-graph/coverageReportCompound
+    (:from :tokigusuri-pharma-patent-graph/CoverageReport)
+    (:to :tokigusuri-pharma-patent-graph/DrugCompound)
+    (:foreign-key :tokigusuri-pharma-patent-graph/entityId))
+
+  (relation :tokigusuri-pharma-patent-graph/datomEmissionPatent
+    (:from :tokigusuri-pharma-patent-graph/DatomEmission)
+    (:to :tokigusuri-pharma-patent-graph/PatentRecord)
+    (:foreign-key :tokigusuri-pharma-patent-graph/entityId))
+
+  (action :tokigusuri-pharma-patent-graph/emit-patent-datom
+    (:target :tokigusuri-pharma-patent-graph/DatomEmission)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new datom emission record for a patent record, invoking the datom_emit method to assert the fact into the graph database."))
+
+  (action :tokigusuri-pharma-patent-graph/generate-coverage-report
+    (:target :tokigusuri-pharma-patent-graph/CoverageReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers the coverage_report method to produce a new analytical report summarizing patent coverage across all linked drug compounds."))
+
+  (action :tokigusuri-pharma-patent-graph/classify-compound-mesh
+    (:target :tokigusuri-pharma-patent-graph/MeshClassification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns or updates a MeSH classification for a drug compound using the mesh method, ensuring proper hierarchical categorization."))
+
+  (action :tokigusuri-pharma-patent-graph/analyze-social-signal
+    (:target :tokigusuri-pharma-patent-graph/SocialSignal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the analyze method on a social signal to compute sentiment, engagement metrics, and update the state machine transition."))
+
+  (action :tokigusuri-pharma-patent-graph/register-patent-record
+    (:target :tokigusuri-pharma-patent-graph/PatentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new pharmaceutical patent record into the ontology, establishing its initial state and linking it to relevant drug compounds."))
+
+)
