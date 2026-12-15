@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tokigusuri-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiTokigusuri",
+  "ontologySha256": "37d7bb752c7cbb6d78474ded5dbf947263e4af990b68b6bdc460a53d41730260",
+  "ontologyMetadataSha256": "26a88b8fd1eef01f04da4d25ce66a11908286450ab82272d834d60064fb19a2f",
+  "sdkTreeSha256": "7ca7d28e2f4ae4ed2d41bb6a55729e6662893708a606ed6c0c4a167008b76a46",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e4087a4e80de415f9ff881a51b41fe83418a46f340ceb29bf3fa4ea656fafe1f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "83e1f3fdccc1dfd63e5b067c67448e7462dbce7bcfdca3b2657a21da96c2fd97"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "9ae7db5858549b24025104887a4b6b84ccf8941ffa38cac66f319ffdecb385c8"
+    },
+    {
+      "path": "sdk/ontology/actions/analyzeSocialSignal.ts",
+      "sha256": "0037a22444b0f66233eae72cc7699bf5f37f40236c6ad7070a4fe695011f2063"
+    },
+    {
+      "path": "sdk/ontology/actions/classifyCompoundMesh.ts",
+      "sha256": "d97c0e2c98462596ff769a6035da7171ad39336629fbee5e3341c0697bd56b25"
+    },
+    {
+      "path": "sdk/ontology/actions/emitPatentDatom.ts",
+      "sha256": "92e9e984e406ed824d3cb4d2f33f2e79e6fa7c2258369bb67819e5fcf005eb75"
+    },
+    {
+      "path": "sdk/ontology/actions/generateCoverageReport.ts",
+      "sha256": "7401607c8605e4c4ae13325d5d9e5d473236d6086ae8765fd1d39fc054f57e96"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPatentRecord.ts",
+      "sha256": "d66d5ae63192b58a9a92d44f554d2f2ecfbbfe19560ec34d5ff7aa1c2a769b7d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "97d78286d561f7704185a4870544ebb84fda874a8b6772e2a38741b90b852202"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c9e5fc398d2d1dd2c6e419389417185a895d70c03fc7b80216ea859e74cd2d0c"
+    },
+    {
+      "path": "sdk/ontology/objects/CoverageReport.ts",
+      "sha256": "a7fe359333c31a8c777229168fa8452808913a1d6fe893cfb370494cf0712c1b"
+    },
+    {
+      "path": "sdk/ontology/objects/DatomEmission.ts",
+      "sha256": "b23c100b199cc9532de538961c73c7f6e808c32cc6fa6997cab3011a923a3db9"
+    },
+    {
+      "path": "sdk/ontology/objects/DrugCompound.ts",
+      "sha256": "7655834f5693ec37bf0ca9d1a0dd1812a865992cffa7be10dc00dda7d4143234"
+    },
+    {
+      "path": "sdk/ontology/objects/MeshClassification.ts",
+      "sha256": "764debcf1cf9efddbacf09f9e7d7b62646e2b5a89a75b37e5a3133510dbba8e1"
+    },
+    {
+      "path": "sdk/ontology/objects/PatentRecord.ts",
+      "sha256": "aa8e9fd5771d60e9b40f88da48d495753c1941f3bd7c0009bc3baffe52f11c84"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialSignal.ts",
+      "sha256": "85b188bdc38aff010afe5ebe803dc6dfa0a7c74fbef4cf42af75096ca365ac99"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
