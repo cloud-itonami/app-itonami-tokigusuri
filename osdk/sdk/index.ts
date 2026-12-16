@@ -14,7 +14,9 @@ export {
   CoverageReport,
   DatomEmission,
   DrugCompound,
+  RepositoryAnchor,
   MeshClassification,
+  SekaiShushuDomain,
   PatentRecord,
   SocialSignal,
 } from './ontology/objects.js';

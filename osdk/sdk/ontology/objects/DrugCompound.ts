@@ -4,7 +4,8 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PatentRecord } from './PatentRecord.js';
 import type { MeshClassification } from './MeshClassification.js';
 import type { SocialSignal } from './SocialSignal.js';
-import type { CoverageReport } from './CoverageReport.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,33 +21,56 @@ import type {
 
 export namespace DrugCompound {
   export type PropertyKeys =
-    | 'compoundId'
+    | 'canonicalTargetId'
+    | 'casNumber'
+    | 'classificationStatus'
+    | 'compoundName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'meshTerm'
-    | 'patentCoverageScore'
-    | 'therapeuticArea'
+    | 'meshId'
+    | 'ontologyVerificationState'
+    | 'patentCount'
+    | 'repositoryAnchorId'
+    | 'signalScore'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly meshClassifications: MeshClassification.ObjectSet;
     readonly patentRecords: PatentRecord.ObjectSet;
-    readonly sourceReports: $SingleLinkAccessor<CoverageReport>;
-    readonly sourceSignals: $SingleLinkAccessor<SocialSignal>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly socialSignals: SocialSignal.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompoundId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly compoundId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CasNumber'
+     */
+    readonly casNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationStatus'
+     */
+    readonly classificationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompoundName'
+     */
+    readonly compoundName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,27 +104,33 @@ export namespace DrugCompound {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MeshId'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly meshId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeshTerm'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly meshTerm: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PatentCoverageScore'
+     *   display name: 'PatentCount'
      */
-    readonly patentCoverageScore: $PropType['double'] | undefined;
+    readonly patentCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TherapeuticArea'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly therapeuticArea: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignalScore'
+     */
+    readonly signalScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +173,7 @@ export interface DrugCompound extends $ObjectTypeDefinition {
     strictProps: DrugCompound.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DrugCompound';
-    description: 'A pharmaceutical compound or drug candidate linked to patent coverage and MeSH classification.';
+    description: 'A pharmaceutical compound tracked for patent mesh classification and social signal correlation.';
     displayName: 'Drug Compound';
     icon: {
       type: 'blueprint';
@@ -152,16 +182,17 @@ export interface DrugCompound extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       meshClassifications: $ObjectMetadata.Link<MeshClassification, true>;
       patentRecords: $ObjectMetadata.Link<PatentRecord, true>;
-      sourceReports: $ObjectMetadata.Link<CoverageReport, false>;
-      sourceSignals: $ObjectMetadata.Link<SocialSignal, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      socialSignals: $ObjectMetadata.Link<SocialSignal, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,9 +201,27 @@ export interface DrugCompound extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompoundId'
+       *   display name: 'CanonicalTargetId'
        */
-      compoundId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CasNumber'
+       */
+      casNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationStatus'
+       */
+      classificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompoundName'
+       */
+      compoundName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,27 +255,33 @@ export interface DrugCompound extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MeshId'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      meshId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeshTerm'
+       *   display name: 'OntologyVerificationState'
        */
-      meshTerm: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PatentCoverageScore'
+       *   display name: 'PatentCount'
        */
-      patentCoverageScore: $PropertyDef<'double', 'nullable', 'single'>;
+      patentCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TherapeuticArea'
+       *   display name: 'RepositoryAnchorId'
        */
-      therapeuticArea: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignalScore'
+       */
+      signalScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,24 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace analyzeSocialSignal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capturedAt: {
+      displayName: 'CapturedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    compoundMentioned: {
+      displayName: 'CompoundMentioned';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,8 +65,8 @@ export namespace analyzeSocialSignal {
       nullable: false;
       type: 'string';
     };
-    machineState: {
-      displayName: 'MachineState';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -59,16 +77,10 @@ export namespace analyzeSocialSignal {
       nullable: false;
       type: 'string';
     };
-    postedAt: {
-      displayName: 'PostedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    postId: {
-      displayName: 'PostId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     sentimentScore: {
@@ -76,6 +88,12 @@ export namespace analyzeSocialSignal {
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    signalText: {
+      displayName: 'SignalText';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +110,15 @@ export namespace analyzeSocialSignal {
   };
 
   /**
-   * Runs the analyze method on a social signal to compute sentiment, engagement metrics, and update the state machine transition.
+   * Computes sentiment and engagement metrics for a social signal and links it to relevant drug compounds.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capturedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly compoundMentioned?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -107,15 +131,15 @@ export namespace analyzeSocialSignal {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly machineState?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly platform: ActionParam.PrimitiveType<'string'>;
 
-    readonly postedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly postId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sentimentScore: ActionParam.PrimitiveType<'double'>;
+
+    readonly signalText: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace analyzeSocialSignal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs the analyze method on a social signal to compute sentiment, engagement metrics, and update the state machine transition.
+     * Computes sentiment and engagement metrics for a social signal and links it to relevant drug compounds.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: analyzeSocialSignal.Params,
@@ -140,30 +164,33 @@ export namespace analyzeSocialSignal {
 }
 
 /**
- * Runs the analyze method on a social signal to compute sentiment, engagement metrics, and update the state machine transition.
+ * Computes sentiment and engagement metrics for a social signal and links it to relevant drug compounds.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [capturedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [compoundMentioned]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"integer">} [engagementCount]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [machineState]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} platform
- * @param {ActionParam.PrimitiveType<"timestamp">} [postedAt]
- * @param {ActionParam.PrimitiveType<"string">} postId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} sentimentScore
+ * @param {ActionParam.PrimitiveType<"string">} signalText
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface analyzeSocialSignal extends ActionDefinition<analyzeSocialSignal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'analyzeSocialSignal';
-    description: 'Runs the analyze method on a social signal to compute sentiment, engagement metrics, and update the state machine transition.';
+    description: 'Computes sentiment and engagement metrics for a social signal and links it to relevant drug compounds.';
     displayName: 'Analyze Social Signal';
     modifiedEntities: {
       SocialSignal: {

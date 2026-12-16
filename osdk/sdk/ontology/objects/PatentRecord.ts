@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DrugCompound } from './DrugCompound.js';
-import type { DatomEmission } from './DatomEmission.js';
+import type { MeshClassification } from './MeshClassification.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,8 +18,8 @@ import type {
 
 export namespace PatentRecord {
   export type PropertyKeys =
-    | 'assigneeName'
-    | 'claimCount'
+    | 'canonicalTargetId'
+    | 'claimsCount'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -27,29 +27,32 @@ export namespace PatentRecord {
     | 'filingDate'
     | 'governanceStatus'
     | 'grantDate'
-    | 'isGranted'
-    | 'patentId'
+    | 'jurisdiction'
+    | 'meshCoverage'
+    | 'ontologyVerificationState'
+    | 'patentNumber'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredCompounds: $SingleLinkAccessor<DrugCompound>;
-    readonly sourceEmissions: $SingleLinkAccessor<DatomEmission>;
+    readonly compoundRecord: $SingleLinkAccessor<DrugCompound>;
+    readonly meshClassifications: MeshClassification.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssigneeName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assigneeName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClaimCount'
+     *   display name: 'ClaimsCount'
      */
-    readonly claimCount: $PropType['integer'] | undefined;
+    readonly claimsCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +98,33 @@ export namespace PatentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsGranted'
+     *   display name: 'Jurisdiction'
      */
-    readonly isGranted: $PropType['boolean'] | undefined;
+    readonly jurisdiction: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PatentId'
+     *   display name: 'MeshCoverage'
      */
-    readonly patentId: $PropType['string'] | undefined;
+    readonly meshCoverage: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PatentNumber'
+     */
+    readonly patentNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +167,7 @@ export interface PatentRecord extends $ObjectTypeDefinition {
     strictProps: PatentRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PatentRecord';
-    description: 'A pharmaceutical patent entry tracked in the seed graph, representing a unique patent filing with associated drug targets and claims.';
+    description: 'A patent filing or grant record linked to drug compounds and MeSH classifications.';
     displayName: 'Patent Record';
     icon: {
       type: 'blueprint';
@@ -155,14 +176,14 @@ export interface PatentRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredCompounds: $ObjectMetadata.Link<DrugCompound, false>;
-      sourceEmissions: $ObjectMetadata.Link<DatomEmission, false>;
+      compoundRecord: $ObjectMetadata.Link<DrugCompound, false>;
+      meshClassifications: $ObjectMetadata.Link<MeshClassification, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,15 +192,15 @@ export interface PatentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssigneeName'
+       *   display name: 'CanonicalTargetId'
        */
-      assigneeName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClaimCount'
+       *   display name: 'ClaimsCount'
        */
-      claimCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      claimsCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +246,33 @@ export interface PatentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsGranted'
+       *   display name: 'Jurisdiction'
        */
-      isGranted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      jurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PatentId'
+       *   display name: 'MeshCoverage'
        */
-      patentId: $PropertyDef<'string', 'nullable', 'single'>;
+      meshCoverage: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PatentNumber'
+       */
+      patentNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

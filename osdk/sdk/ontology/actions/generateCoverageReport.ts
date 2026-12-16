@@ -11,17 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateCoverageReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    averageCoverage: {
-      displayName: 'AverageCoverage';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
-    };
-    compoundCount: {
-      displayName: 'CompoundCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,12 +41,6 @@ export namespace generateCoverageReport {
       nullable: false;
       type: 'string';
     };
-    generatedAt: {
-      displayName: 'GeneratedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -65,11 +53,47 @@ export namespace generateCoverageReport {
       nullable: true;
       type: 'boolean';
     };
-    reportId: {
-      displayName: 'ReportId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    overallCoverage: {
+      displayName: 'OverallCoverage';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    reportDate: {
+      displayName: 'ReportDate';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
+    };
+    signalCorrelation: {
+      displayName: 'SignalCorrelation';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    totalCompounds: {
+      displayName: 'TotalCompounds';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    totalPatents: {
+      displayName: 'TotalPatents';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +110,10 @@ export namespace generateCoverageReport {
   };
 
   /**
-   * Triggers the coverage_report method to produce a new analytical report summarizing patent coverage across all linked drug compounds.
+   * Aggregates patent-to-MeSH coverage and social signal correlation into a comprehensive report.
    */
   export interface Params {
-    readonly averageCoverage?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly compoundCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +123,23 @@ export namespace generateCoverageReport {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isComplete?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly reportId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly overallCoverage?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly reportDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signalCorrelation?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly totalCompounds: ActionParam.PrimitiveType<'integer'>;
+
+    readonly totalPatents: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace generateCoverageReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers the coverage_report method to produce a new analytical report summarizing patent coverage across all linked drug compounds.
+     * Aggregates patent-to-MeSH coverage and social signal correlation into a comprehensive report.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateCoverageReport.Params,
@@ -132,29 +164,33 @@ export namespace generateCoverageReport {
 }
 
 /**
- * Triggers the coverage_report method to produce a new analytical report summarizing patent coverage across all linked drug compounds.
+ * Aggregates patent-to-MeSH coverage and social signal correlation into a comprehensive report.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [averageCoverage]
- * @param {ActionParam.PrimitiveType<"integer">} compoundCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} generatedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isComplete]
- * @param {ActionParam.PrimitiveType<"string">} reportId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} [overallCoverage]
+ * @param {ActionParam.PrimitiveType<"timestamp">} reportDate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [signalCorrelation]
+ * @param {ActionParam.PrimitiveType<"integer">} totalCompounds
+ * @param {ActionParam.PrimitiveType<"integer">} totalPatents
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateCoverageReport extends ActionDefinition<generateCoverageReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateCoverageReport';
-    description: 'Triggers the coverage_report method to produce a new analytical report summarizing patent coverage across all linked drug compounds.';
+    description: 'Aggregates patent-to-MeSH coverage and social signal correlation into a comprehensive report.';
     displayName: 'Generate Coverage Report';
     modifiedEntities: {
       CoverageReport: {
