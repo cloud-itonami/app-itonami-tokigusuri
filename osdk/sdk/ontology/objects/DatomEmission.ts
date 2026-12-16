@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PatentRecord } from './PatentRecord.js';
+import type { CoverageReport } from './CoverageReport.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,34 @@ import type {
 
 export namespace DatomEmission {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'datomId'
+    | 'datomA'
+    | 'datomE'
+    | 'datomTx'
+    | 'datomV'
     | 'egressPermitted'
     | 'emittedAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isVerified'
-    | 'sourceMethod'
-    | 'txId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly emittedPatents: PatentRecord.ObjectSet;
+    readonly coverageReport: $SingleLinkAccessor<CoverageReport>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +54,27 @@ export namespace DatomEmission {
     /**
      *   property status: active
      *
-     *   display name: 'DatomId'
+     *   display name: 'DatomA'
      */
-    readonly datomId: $PropType['string'] | undefined;
+    readonly datomA: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DatomE'
+     */
+    readonly datomE: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DatomTx'
+     */
+    readonly datomTx: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DatomV'
+     */
+    readonly datomV: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +114,15 @@ export namespace DatomEmission {
     /**
      *   property status: active
      *
-     *   display name: 'SourceMethod'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceMethod: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TxId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly txId: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface DatomEmission extends $ObjectTypeDefinition {
     strictProps: DatomEmission.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DatomEmission';
-    description: 'A datom (data atom) emitted by the datom_emit method into the graph database, representing a single fact assertion.';
+    description: 'A datom record emitted into the pharma patent graph for downstream reasoning and audit.';
     displayName: 'Datom Emission';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,24 @@ export interface DatomEmission extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      emittedPatents: $ObjectMetadata.Link<PatentRecord, true>;
+      coverageReport: $ObjectMetadata.Link<CoverageReport, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,9 +201,27 @@ export interface DatomEmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DatomId'
+       *   display name: 'DatomA'
        */
-      datomId: $PropertyDef<'string', 'nullable', 'single'>;
+      datomA: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DatomE'
+       */
+      datomE: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DatomTx'
+       */
+      datomTx: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DatomV'
+       */
+      datomV: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +261,15 @@ export interface DatomEmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceMethod'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TxId'
+       *   display name: 'RepositoryAnchorId'
        */
-      txId: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

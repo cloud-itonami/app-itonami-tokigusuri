@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,172 +34,147 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-tokigusuri under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objPatentRecord = defineObject({
-  apiName: "PatentRecord",
-  displayName: "Patent Record",
-  pluralDisplayName: "Patent Records",
-  description: "A pharmaceutical patent entry tracked in the seed graph, representing a unique patent filing with associated drug targets and claims.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    patentId: str(),
-    filingDate: ts(),
-    grantDate: ts(),
-    claimCount: int(),
-    isGranted: bool(),
-    assigneeName: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objDrugCompound = defineObject({
   apiName: "DrugCompound",
   displayName: "Drug Compound",
   pluralDisplayName: "Drug Compounds",
-  description: "A pharmaceutical compound or drug candidate linked to patent coverage and MeSH classification.",
+  description: "A pharmaceutical compound tracked for patent mesh classification and social signal correlation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    compoundId: str(),
-    meshTerm: str(),
-    therapeuticArea: str(),
-    patentCoverageScore: dbl(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    compoundName: str(),
+    casNumber: str(),
+    meshId: str(),
+    classificationStatus: str(),
+    patentCount: int(),
+    signalScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSocialSignal = defineObject({
-  apiName: "SocialSignal",
-  displayName: "Social Signal",
-  pluralDisplayName: "Social Signals",
-  description: "A social media post or signal captured by the Tokigusuri social analysis pipeline, used to gauge public discourse around pharmaceutical topics.",
+export const objPatentRecord = defineObject({
+  apiName: "PatentRecord",
+  displayName: "Patent Record",
+  pluralDisplayName: "Patent Records",
+  description: "A patent filing or grant record linked to drug compounds and MeSH classifications.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    postId: str(),
-    platform: str(),
-    sentimentScore: dbl(),
-    engagementCount: int(),
-    postedAt: ts(),
-    machineState: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCoverageReport = defineObject({
-  apiName: "CoverageReport",
-  displayName: "Coverage Report",
-  pluralDisplayName: "Coverage Reports",
-  description: "An analytical report summarizing patent coverage across drug compounds, generated by the coverage_report method.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    reportId: str(),
-    generatedAt: ts(),
-    compoundCount: int(),
-    averageCoverage: dbl(),
-    isComplete: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objDatomEmission = defineObject({
-  apiName: "DatomEmission",
-  displayName: "Datom Emission",
-  pluralDisplayName: "Datom Emissions",
-  description: "A datom (data atom) emitted by the datom_emit method into the graph database, representing a single fact assertion.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    datomId: str(),
-    emittedAt: ts(),
-    txId: int(),
-    isVerified: bool(),
-    sourceMethod: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    patentNumber: str(),
+    filingDate: ts(),
+    grantDate: ts(),
+    jurisdiction: str(),
+    claimsCount: int(),
+    meshCoverage: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,28 +184,116 @@ export const objMeshClassification = defineObject({
   apiName: "MeshClassification",
   displayName: "MeSH Classification",
   pluralDisplayName: "MeSH Classifications",
-  description: "A MeSH (Medical Subject Headings) classification node used to categorize drug compounds and patent subject matter.",
+  description: "A MeSH descriptor classification node used to categorize drug compounds and patent coverage.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    meshTerm: str(),
     meshId: str(),
-    descriptorName: str(),
-    treeDepth: int(),
-    isPrimary: bool(),
-    scopeNote: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    treeLevel: int(),
+    compoundCount: int(),
+    patentCount: int(),
+    isCanonical: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCompoundPatentCoverage = defineLink({
-  apiName: "compoundPatentCoverage",
+export const objSocialSignal = defineObject({
+  apiName: "SocialSignal",
+  displayName: "Social Signal",
+  pluralDisplayName: "Social Signals",
+  description: "A social media or public discourse signal correlated with drug compound activity and patent trends.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    platform: str(),
+    signalText: str(),
+    sentimentScore: dbl(),
+    engagementCount: int(),
+    compoundMentioned: bool(),
+    capturedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDatomEmission = defineObject({
+  apiName: "DatomEmission",
+  displayName: "Datom Emission",
+  pluralDisplayName: "Datom Emissions",
+  description: "A datom record emitted into the pharma patent graph for downstream reasoning and audit.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    datomTx: int(),
+    datomE: str(),
+    datomA: str(),
+    datomV: str(),
+    emittedAt: ts(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objCoverageReport = defineObject({
+  apiName: "CoverageReport",
+  displayName: "Coverage Report",
+  pluralDisplayName: "Coverage Reports",
+  description: "An aggregated report measuring patent-to-MeSH coverage across drug compounds and social signals.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    reportDate: ts(),
+    totalCompounds: int(),
+    totalPatents: int(),
+    overallCoverage: dbl(),
+    signalCorrelation: dbl(),
+    isComplete: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkCompoundPatentLink = defineLink({
+  apiName: "compoundPatentLink",
   one: {
     object: objDrugCompound,
     metadata: {
@@ -240,17 +306,17 @@ export const linkCompoundPatentCoverage = defineLink({
   toMany: {
     object: objPatentRecord,
     metadata: {
-      apiName: "coveredCompounds",
-      displayName: "coveredCompounds",
-      pluralDisplayName: "coveredCompounds",
+      apiName: "compoundRecord",
+      displayName: "compoundRecord",
+      pluralDisplayName: "compoundRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCompoundMeshTerm = defineLink({
-  apiName: "compoundMeshTerm",
+export const linkCompoundMeshLink = defineLink({
+  apiName: "compoundMeshLink",
   one: {
     object: objDrugCompound,
     metadata: {
@@ -263,114 +329,141 @@ export const linkCompoundMeshTerm = defineLink({
   toMany: {
     object: objMeshClassification,
     metadata: {
-      apiName: "classifiedCompounds",
-      displayName: "classifiedCompounds",
-      pluralDisplayName: "classifiedCompounds",
+      apiName: "compoundRecord",
+      displayName: "compoundRecord",
+      pluralDisplayName: "compoundRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSocialSignalCompound = defineLink({
-  apiName: "socialSignalCompound",
+export const linkPatentMeshLink = defineLink({
+  apiName: "patentMeshLink",
   one: {
-    object: objSocialSignal,
+    object: objPatentRecord,
     metadata: {
-      apiName: "relatedCompounds",
-      displayName: "relatedCompounds",
-      pluralDisplayName: "relatedCompounds",
+      apiName: "meshClassifications",
+      displayName: "meshClassifications",
+      pluralDisplayName: "meshClassifications",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objDrugCompound,
+    object: objMeshClassification,
     metadata: {
-      apiName: "sourceSignals",
-      displayName: "sourceSignals",
-      pluralDisplayName: "sourceSignals",
+      apiName: "patentRecord",
+      displayName: "patentRecord",
+      pluralDisplayName: "patentRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCoverageReportCompound = defineLink({
-  apiName: "coverageReportCompound",
+export const linkCompoundSignalLink = defineLink({
+  apiName: "compoundSignalLink",
+  one: {
+    object: objDrugCompound,
+    metadata: {
+      apiName: "socialSignals",
+      displayName: "socialSignals",
+      pluralDisplayName: "socialSignals",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSocialSignal,
+    metadata: {
+      apiName: "compoundRecord",
+      displayName: "compoundRecord",
+      pluralDisplayName: "compoundRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkReportDatomLink = defineLink({
+  apiName: "reportDatomLink",
   one: {
     object: objCoverageReport,
     metadata: {
-      apiName: "analyzedCompounds",
-      displayName: "analyzedCompounds",
-      pluralDisplayName: "analyzedCompounds",
+      apiName: "datomEmissions",
+      displayName: "datomEmissions",
+      pluralDisplayName: "datomEmissions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDatomEmission,
+    metadata: {
+      apiName: "coverageReport",
+      displayName: "coverageReport",
+      pluralDisplayName: "coverageReport",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "tokigusuriPharmaPatentGraphToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "tokigusuriPharmaPatentGraphGovernedRecords",
+      displayName: "tokigusuriPharmaPatentGraphGovernedRecords",
+      pluralDisplayName: "tokigusuriPharmaPatentGraphGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDrugCompound,
     metadata: {
-      apiName: "sourceReports",
-      displayName: "sourceReports",
-      pluralDisplayName: "sourceReports",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkDatomEmissionPatent = defineLink({
-  apiName: "datomEmissionPatent",
+export const linkToCanonicalParent = defineLink({
+  apiName: "tokigusuriPharmaPatentGraphToCanonicalParent",
   one: {
-    object: objDatomEmission,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "emittedPatents",
-      displayName: "emittedPatents",
-      pluralDisplayName: "emittedPatents",
+      apiName: "tokigusuriPharmaPatentGraphDomainItems",
+      displayName: "tokigusuriPharmaPatentGraphDomainItems",
+      pluralDisplayName: "tokigusuriPharmaPatentGraphDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objPatentRecord,
+    object: objDrugCompound,
     metadata: {
-      apiName: "sourceEmissions",
-      displayName: "sourceEmissions",
-      pluralDisplayName: "sourceEmissions",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionEmitPatentDatom = defineCreateObjectAction({
-  objectType: objDatomEmission,
-  apiName: "emit-patent-datom",
-  displayName: "Emit Patent Datom",
-  description: "Creates a new datom emission record for a patent record, invoking the datom_emit method to assert the fact into the graph database.",
+export const actionRegisterPatentRecord = defineCreateObjectAction({
+  objectType: objPatentRecord,
+  apiName: "register-patent-record",
+  displayName: "Register Patent Record",
+  description: "Registers a new patent record into the ontology with jurisdiction, claims, and mesh coverage data.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    datomId: reqStr(),
-    emittedAt: reqTs(),
-    txId: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionGenerateCoverageReport = defineCreateObjectAction({
-  objectType: objCoverageReport,
-  apiName: "generate-coverage-report",
-  displayName: "Generate Coverage Report",
-  description: "Triggers the coverage_report method to produce a new analytical report summarizing patent coverage across all linked drug compounds.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    reportId: reqStr(),
-    generatedAt: reqTs(),
-    compoundCount: reqInt(),
+    patentNumber: reqStr(),
+    filingDate: reqTs(),
+    grantDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -380,16 +473,16 @@ export const actionGenerateCoverageReport = defineCreateObjectAction({
 });
 
 export const actionClassifyCompoundMesh = defineCreateObjectAction({
-  objectType: objMeshClassification,
+  objectType: objDrugCompound,
   apiName: "classify-compound-mesh",
-  displayName: "Classify Compound MeSH",
-  description: "Assigns or updates a MeSH classification for a drug compound using the mesh method, ensuring proper hierarchical categorization.",
+  displayName: "Classify Compound Mesh",
+  description: "Assigns or updates the MeSH classification for a drug compound based on patent claim analysis.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    compoundName: reqStr(),
+    casNumber: reqStr(),
     meshId: reqStr(),
-    descriptorName: reqStr(),
-    treeDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -402,12 +495,12 @@ export const actionAnalyzeSocialSignal = defineCreateObjectAction({
   objectType: objSocialSignal,
   apiName: "analyze-social-signal",
   displayName: "Analyze Social Signal",
-  description: "Runs the analyze method on a social signal to compute sentiment, engagement metrics, and update the state machine transition.",
+  description: "Computes sentiment and engagement metrics for a social signal and links it to relevant drug compounds.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    postId: reqStr(),
     platform: reqStr(),
+    signalText: reqStr(),
     sentimentScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -417,17 +510,36 @@ export const actionAnalyzeSocialSignal = defineCreateObjectAction({
   },
 });
 
-export const actionRegisterPatentRecord = defineCreateObjectAction({
-  objectType: objPatentRecord,
-  apiName: "register-patent-record",
-  displayName: "Register Patent Record",
-  description: "Registers a new pharmaceutical patent record into the ontology, establishing its initial state and linking it to relevant drug compounds.",
+export const actionEmitPatentDatom = defineCreateObjectAction({
+  objectType: objDatomEmission,
+  apiName: "emit-patent-datom",
+  displayName: "Emit Patent Datom",
+  description: "Emits a datom record into the pharma patent graph for downstream reasoning and audit trail.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    patentId: reqStr(),
-    filingDate: reqTs(),
-    grantDate: reqTs(),
+    datomTx: reqInt(),
+    datomE: reqStr(),
+    datomA: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionGenerateCoverageReport = defineCreateObjectAction({
+  objectType: objCoverageReport,
+  apiName: "generate-coverage-report",
+  displayName: "Generate Coverage Report",
+  description: "Aggregates patent-to-MeSH coverage and social signal correlation into a comprehensive report.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    reportDate: reqTs(),
+    totalCompounds: reqInt(),
+    totalPatents: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

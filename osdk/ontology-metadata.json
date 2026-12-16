@@ -2,7 +2,7 @@
   "actionTypes": {
     "analyze-social-signal": {
       "apiName": "analyze-social-signal",
-      "description": "Runs the analyze method on a social signal to compute sentiment, engagement metrics, and update the state machine transition.",
+      "description": "Computes sentiment and engagement metrics for a social signal and links it to relevant drug compounds.",
       "displayName": "Analyze Social Signal",
       "operations": [
         {
@@ -11,6 +11,33 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capturedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CapturedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "compoundMentioned": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "CompoundMentioned",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -109,12 +136,12 @@
             }
           }
         },
-        "machineState": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MachineState",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -127,21 +154,12 @@
           "required": true,
           "typeClasses": []
         },
-        "postId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PostId",
-          "required": true,
-          "typeClasses": []
-        },
-        "postedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PostedAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -151,6 +169,15 @@
           },
           "description": "",
           "displayName": "SentimentScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "signalText": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignalText",
           "required": true,
           "typeClasses": []
         },
@@ -178,30 +205,57 @@
     },
     "classify-compound-mesh": {
       "apiName": "classify-compound-mesh",
-      "description": "Assigns or updates a MeSH classification for a drug compound using the mesh method, ensuring proper hierarchical categorization.",
-      "displayName": "Classify Compound MeSH",
+      "description": "Assigns or updates the MeSH classification for a drug compound based on patent claim analysis.",
+      "displayName": "Classify Compound Mesh",
       "operations": [
         {
-          "objectTypeApiName": "MeshClassification",
+          "objectTypeApiName": "DrugCompound",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "casNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CasNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "classificationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassificationStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "compoundName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CompoundName",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "descriptorName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DescriptorName",
           "required": true,
           "typeClasses": []
         },
@@ -285,15 +339,6 @@
             }
           }
         },
-        "isPrimary": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsPrimary",
-          "required": false,
-          "typeClasses": []
-        },
         "meshId": {
           "dataType": {
             "type": "string"
@@ -303,22 +348,40 @@
           "required": true,
           "typeClasses": []
         },
-        "scopeNote": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ScopeNote",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "treeDepth": {
+        "patentCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TreeDepth",
-          "required": true,
+          "displayName": "PatentCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "signalScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SignalScore",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -345,7 +408,7 @@
     },
     "emit-patent-datom": {
       "apiName": "emit-patent-datom",
-      "description": "Creates a new datom emission record for a patent record, invoking the datom_emit method to assert the fact into the graph database.",
+      "description": "Emits a datom record into the pharma patent graph for downstream reasoning and audit trail.",
       "displayName": "Emit Patent Datom",
       "operations": [
         {
@@ -354,6 +417,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -363,13 +435,40 @@
           "required": true,
           "typeClasses": []
         },
-        "datomId": {
+        "datomA": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DatomId",
+          "displayName": "DatomA",
           "required": true,
+          "typeClasses": []
+        },
+        "datomE": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DatomE",
+          "required": true,
+          "typeClasses": []
+        },
+        "datomTx": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DatomTx",
+          "required": true,
+          "typeClasses": []
+        },
+        "datomV": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DatomV",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -387,7 +486,7 @@
           },
           "description": "",
           "displayName": "EmittedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -470,22 +569,22 @@
           "required": false,
           "typeClasses": []
         },
-        "sourceMethod": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceMethod",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "txId": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TxId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -512,7 +611,7 @@
     },
     "generate-coverage-report": {
       "apiName": "generate-coverage-report",
-      "description": "Triggers the coverage_report method to produce a new analytical report summarizing patent coverage across all linked drug compounds.",
+      "description": "Aggregates patent-to-MeSH coverage and social signal correlation into a comprehensive report.",
       "displayName": "Generate Coverage Report",
       "operations": [
         {
@@ -521,22 +620,13 @@
         }
       ],
       "parameters": {
-        "averageCoverage": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AverageCoverage",
+          "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "compoundCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "CompoundCount",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -593,15 +683,6 @@
             }
           }
         },
-        "generatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GeneratedAt",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -646,12 +727,66 @@
           "required": false,
           "typeClasses": []
         },
-        "reportId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "overallCoverage": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "OverallCoverage",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReportDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "signalCorrelation": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SignalCorrelation",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalCompounds": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalCompounds",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalPatents": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalPatents",
           "required": true,
           "typeClasses": []
         },
@@ -679,7 +814,7 @@
     },
     "register-patent-record": {
       "apiName": "register-patent-record",
-      "description": "Registers a new pharmaceutical patent record into the ontology, establishing its initial state and linking it to relevant drug compounds.",
+      "description": "Registers a new patent record into the ontology with jurisdiction, claims, and mesh coverage data.",
       "displayName": "Register Patent Record",
       "operations": [
         {
@@ -688,21 +823,21 @@
         }
       ],
       "parameters": {
-        "assigneeName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssigneeName",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "claimCount": {
+        "claimsCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ClaimCount",
+          "displayName": "ClaimsCount",
           "required": false,
           "typeClasses": []
         },
@@ -813,22 +948,49 @@
           "required": true,
           "typeClasses": []
         },
-        "isGranted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsGranted",
-          "required": false,
-          "typeClasses": []
-        },
-        "patentId": {
+        "jurisdiction": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PatentId",
+          "displayName": "Jurisdiction",
+          "required": false,
+          "typeClasses": []
+        },
+        "meshCoverage": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MeshCoverage",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "patentNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PatentNumber",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -856,117 +1018,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-tokigusuri under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CoverageReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -975,11 +1129,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "analyzedCompounds",
+          "apiName": "datomEmissions",
           "cardinality": "MANY",
-          "displayName": "analyzedCompounds",
-          "linkTypeRid": "ri.CoverageReport.coverage-report-compound.DrugCompound",
-          "objectTypeApiName": "DrugCompound",
+          "displayName": "datomEmissions",
+          "linkTypeRid": "ri.CoverageReport.report-datom-link.DatomEmission",
+          "objectTypeApiName": "DatomEmission",
           "status": "ACTIVE"
         }
       ],
@@ -987,7 +1141,7 @@
         "aliases": [],
         "apiName": "CoverageReport",
         "datasources": [],
-        "description": "An analytical report summarizing patent coverage across drug compounds, generated by the coverage_report method.",
+        "description": "An aggregated report measuring patent-to-MeSH coverage across drug compounds and social signals.",
         "displayName": "Coverage Report",
         "icon": {
           "color": "#2D72D2",
@@ -997,24 +1151,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "averageCoverage": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "AverageCoverage",
-            "rid": "ri.CoverageReport.averageCoverage",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "compoundCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "CompoundCount",
-            "rid": "ri.CoverageReport.compoundCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoverageReport.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1069,18 +1211,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GeneratedAt",
-            "rid": "ri.CoverageReport.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1105,12 +1235,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportId",
-            "rid": "ri.CoverageReport.reportId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoverageReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "overallCoverage": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "OverallCoverage",
+            "rid": "ri.CoverageReport.overallCoverage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReportDate",
+            "rid": "ri.CoverageReport.reportDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoverageReport.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signalCorrelation": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SignalCorrelation",
+            "rid": "ri.CoverageReport.signalCorrelation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalCompounds": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalCompounds",
+            "rid": "ri.CoverageReport.totalCompounds",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalPatents": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalPatents",
+            "rid": "ri.CoverageReport.totalPatents",
             "status": {
               "type": "active"
             },
@@ -1151,7 +1353,7 @@
     "DatomEmission": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1160,11 +1362,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "emittedPatents",
-          "cardinality": "MANY",
-          "displayName": "emittedPatents",
-          "linkTypeRid": "ri.DatomEmission.datom-emission-patent.PatentRecord",
-          "objectTypeApiName": "PatentRecord",
+          "apiName": "coverageReport",
+          "cardinality": "ONE",
+          "displayName": "coverageReport",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CoverageReport.report-datom-link.DatomEmission",
+          "objectTypeApiName": "CoverageReport",
           "status": "ACTIVE"
         }
       ],
@@ -1172,7 +1375,7 @@
         "aliases": [],
         "apiName": "DatomEmission",
         "datasources": [],
-        "description": "A datom (data atom) emitted by the datom_emit method into the graph database, representing a single fact assertion.",
+        "description": "A datom record emitted into the pharma patent graph for downstream reasoning and audit.",
         "displayName": "Datom Emission",
         "icon": {
           "color": "#2D72D2",
@@ -1182,6 +1385,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DatomEmission.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1194,12 +1409,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "datomId": {
+          "datomA": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DatomId",
-            "rid": "ri.DatomEmission.datomId",
+            "displayName": "DatomA",
+            "rid": "ri.DatomEmission.datomA",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "datomE": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DatomE",
+            "rid": "ri.DatomEmission.datomE",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "datomTx": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DatomTx",
+            "rid": "ri.DatomEmission.datomTx",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "datomV": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DatomV",
+            "rid": "ri.DatomEmission.datomV",
             "status": {
               "type": "active"
             },
@@ -1278,24 +1529,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceMethod": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceMethod",
-            "rid": "ri.DatomEmission.sourceMethod",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DatomEmission.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "txId": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TxId",
-            "rid": "ri.DatomEmission.txId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DatomEmission.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1336,7 +1587,7 @@
     "DrugCompound": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1348,7 +1599,7 @@
           "apiName": "patentRecords",
           "cardinality": "MANY",
           "displayName": "patentRecords",
-          "linkTypeRid": "ri.DrugCompound.compound-patent-coverage.PatentRecord",
+          "linkTypeRid": "ri.DrugCompound.compound-patent-link.PatentRecord",
           "objectTypeApiName": "PatentRecord",
           "status": "ACTIVE"
         },
@@ -1356,26 +1607,34 @@
           "apiName": "meshClassifications",
           "cardinality": "MANY",
           "displayName": "meshClassifications",
-          "linkTypeRid": "ri.DrugCompound.compound-mesh-term.MeshClassification",
+          "linkTypeRid": "ri.DrugCompound.compound-mesh-link.MeshClassification",
           "objectTypeApiName": "MeshClassification",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceSignals",
-          "cardinality": "ONE",
-          "displayName": "sourceSignals",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SocialSignal.social-signal-compound.DrugCompound",
+          "apiName": "socialSignals",
+          "cardinality": "MANY",
+          "displayName": "socialSignals",
+          "linkTypeRid": "ri.DrugCompound.compound-signal-link.SocialSignal",
           "objectTypeApiName": "SocialSignal",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceReports",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "sourceReports",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CoverageReport.coverage-report-compound.DrugCompound",
-          "objectTypeApiName": "CoverageReport",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tokigusuri-pharma-patent-graph-to-repository-anchor.DrugCompound",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tokigusuri-pharma-patent-graph-to-canonical-parent.DrugCompound",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1383,7 +1642,7 @@
         "aliases": [],
         "apiName": "DrugCompound",
         "datasources": [],
-        "description": "A pharmaceutical compound or drug candidate linked to patent coverage and MeSH classification.",
+        "description": "A pharmaceutical compound tracked for patent mesh classification and social signal correlation.",
         "displayName": "Drug Compound",
         "icon": {
           "color": "#2D72D2",
@@ -1393,12 +1652,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "compoundId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CompoundId",
-            "rid": "ri.DrugCompound.compoundId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DrugCompound.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "casNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CasNumber",
+            "rid": "ri.DrugCompound.casNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationStatus",
+            "rid": "ri.DrugCompound.classificationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "compoundName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CompoundName",
+            "rid": "ri.DrugCompound.compoundName",
             "status": {
               "type": "active"
             },
@@ -1465,48 +1760,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.DrugCompound.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "meshTerm": {
+          "meshId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MeshTerm",
-            "rid": "ri.DrugCompound.meshTerm",
+            "displayName": "MeshId",
+            "rid": "ri.DrugCompound.meshId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "patentCoverageScore": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DrugCompound.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "patentCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PatentCount",
+            "rid": "ri.DrugCompound.patentCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DrugCompound.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signalScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "PatentCoverageScore",
-            "rid": "ri.DrugCompound.patentCoverageScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "therapeuticArea": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TherapeuticArea",
-            "rid": "ri.DrugCompound.therapeuticArea",
+            "displayName": "SignalScore",
+            "rid": "ri.DrugCompound.signalScore",
             "status": {
               "type": "active"
             },
@@ -1547,7 +1854,7 @@
     "MeshClassification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1556,12 +1863,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "classifiedCompounds",
+          "apiName": "compoundRecord",
           "cardinality": "ONE",
-          "displayName": "classifiedCompounds",
+          "displayName": "compoundRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DrugCompound.compound-mesh-term.MeshClassification",
+          "linkTypeRid": "ri.DrugCompound.compound-mesh-link.MeshClassification",
           "objectTypeApiName": "DrugCompound",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "patentRecord",
+          "cardinality": "ONE",
+          "displayName": "patentRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PatentRecord.patent-mesh-link.MeshClassification",
+          "objectTypeApiName": "PatentRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1569,7 +1885,7 @@
         "aliases": [],
         "apiName": "MeshClassification",
         "datasources": [],
-        "description": "A MeSH (Medical Subject Headings) classification node used to categorize drug compounds and patent subject matter.",
+        "description": "A MeSH descriptor classification node used to categorize drug compounds and patent coverage.",
         "displayName": "MeSH Classification",
         "icon": {
           "color": "#2D72D2",
@@ -1579,24 +1895,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.MeshClassification.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MeshClassification.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "descriptorName": {
+          "compoundCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "DescriptorName",
-            "rid": "ri.MeshClassification.descriptorName",
+            "displayName": "CompoundCount",
+            "rid": "ri.MeshClassification.compoundCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.MeshClassification.createdAt",
             "status": {
               "type": "active"
             },
@@ -1651,12 +1979,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPrimary": {
+          "isCanonical": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPrimary",
-            "rid": "ri.MeshClassification.isPrimary",
+            "displayName": "IsCanonical",
+            "rid": "ri.MeshClassification.isCanonical",
             "status": {
               "type": "active"
             },
@@ -1675,24 +2003,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scopeNote": {
+          "meshTerm": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScopeNote",
-            "rid": "ri.MeshClassification.scopeNote",
+            "displayName": "MeshTerm",
+            "rid": "ri.MeshClassification.meshTerm",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "treeDepth": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MeshClassification.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "patentCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TreeDepth",
-            "rid": "ri.MeshClassification.treeDepth",
+            "displayName": "PatentCount",
+            "rid": "ri.MeshClassification.patentCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MeshClassification.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "treeLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TreeLevel",
+            "rid": "ri.MeshClassification.treeLevel",
             "status": {
               "type": "active"
             },
@@ -1733,7 +2097,7 @@
     "PatentRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1742,21 +2106,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredCompounds",
+          "apiName": "compoundRecord",
           "cardinality": "ONE",
-          "displayName": "coveredCompounds",
+          "displayName": "compoundRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DrugCompound.compound-patent-coverage.PatentRecord",
+          "linkTypeRid": "ri.DrugCompound.compound-patent-link.PatentRecord",
           "objectTypeApiName": "DrugCompound",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceEmissions",
-          "cardinality": "ONE",
-          "displayName": "sourceEmissions",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DatomEmission.datom-emission-patent.PatentRecord",
-          "objectTypeApiName": "DatomEmission",
+          "apiName": "meshClassifications",
+          "cardinality": "MANY",
+          "displayName": "meshClassifications",
+          "linkTypeRid": "ri.PatentRecord.patent-mesh-link.MeshClassification",
+          "objectTypeApiName": "MeshClassification",
           "status": "ACTIVE"
         }
       ],
@@ -1764,7 +2127,7 @@
         "aliases": [],
         "apiName": "PatentRecord",
         "datasources": [],
-        "description": "A pharmaceutical patent entry tracked in the seed graph, representing a unique patent filing with associated drug targets and claims.",
+        "description": "A patent filing or grant record linked to drug compounds and MeSH classifications.",
         "displayName": "Patent Record",
         "icon": {
           "color": "#2D72D2",
@@ -1774,24 +2137,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assigneeName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssigneeName",
-            "rid": "ri.PatentRecord.assigneeName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PatentRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "claimCount": {
+          "claimsCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ClaimCount",
-            "rid": "ri.PatentRecord.claimCount",
+            "displayName": "ClaimsCount",
+            "rid": "ri.PatentRecord.claimsCount",
             "status": {
               "type": "active"
             },
@@ -1882,24 +2245,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isGranted": {
+          "jurisdiction": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsGranted",
-            "rid": "ri.PatentRecord.isGranted",
+            "displayName": "Jurisdiction",
+            "rid": "ri.PatentRecord.jurisdiction",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "patentId": {
+          "meshCoverage": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MeshCoverage",
+            "rid": "ri.PatentRecord.meshCoverage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PatentId",
-            "rid": "ri.PatentRecord.patentId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PatentRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "patentNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PatentNumber",
+            "rid": "ri.PatentRecord.patentNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PatentRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1940,7 +2339,7 @@
     "SocialSignal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1949,10 +2348,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "relatedCompounds",
-          "cardinality": "MANY",
-          "displayName": "relatedCompounds",
-          "linkTypeRid": "ri.SocialSignal.social-signal-compound.DrugCompound",
+          "apiName": "compoundRecord",
+          "cardinality": "ONE",
+          "displayName": "compoundRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DrugCompound.compound-signal-link.SocialSignal",
           "objectTypeApiName": "DrugCompound",
           "status": "ACTIVE"
         }
@@ -1961,7 +2361,7 @@
         "aliases": [],
         "apiName": "SocialSignal",
         "datasources": [],
-        "description": "A social media post or signal captured by the Tokigusuri social analysis pipeline, used to gauge public discourse around pharmaceutical topics.",
+        "description": "A social media or public discourse signal correlated with drug compound activity and patent trends.",
         "displayName": "Social Signal",
         "icon": {
           "color": "#2D72D2",
@@ -1971,6 +2371,42 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialSignal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capturedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CapturedAt",
+            "rid": "ri.SocialSignal.capturedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "compoundMentioned": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "CompoundMentioned",
+            "rid": "ri.SocialSignal.compoundMentioned",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2043,12 +2479,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "machineState": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MachineState",
-            "rid": "ri.SocialSignal.machineState",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialSignal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2067,24 +2503,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostId",
-            "rid": "ri.SocialSignal.postId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "postedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "PostedAt",
-            "rid": "ri.SocialSignal.postedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialSignal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2097,6 +2521,18 @@
             },
             "displayName": "SentimentScore",
             "rid": "ri.SocialSignal.sentimentScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signalText": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SignalText",
+            "rid": "ri.SocialSignal.signalText",
             "status": {
               "type": "active"
             },
@@ -2133,54 +2569,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tokigusuriPharmaPatentGraphGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "tokigusuriPharmaPatentGraphGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tokigusuri-pharma-patent-graph-to-repository-anchor.DrugCompound",
+          "objectTypeApiName": "DrugCompound",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tokigusuriPharmaPatentGraphDomainItems",
+          "cardinality": "MANY",
+          "displayName": "tokigusuriPharmaPatentGraphDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tokigusuri-pharma-patent-graph-to-canonical-parent.DrugCompound",
+          "objectTypeApiName": "DrugCompound",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTokigusuri",
-    "description": "Ontology for tracking pharmaceutical patent coverage, social signal analysis, and MeSH-based drug classification across the Tokigusuri analytical pipeline.",
+    "description": "Ontology for tracking drug compounds, patent records, MeSH classifications, social signals, datom emissions, and coverage reports in a pharma patent intelligence pipeline.",
     "displayName": "Tokigusuri Pharma Patent Graph",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tokigusuri-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

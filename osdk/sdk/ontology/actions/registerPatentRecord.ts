@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerPatentRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assigneeName: {
-      displayName: 'AssigneeName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    claimCount: {
-      displayName: 'ClaimCount';
+    claimsCount: {
+      displayName: 'ClaimsCount';
       multiplicity: false;
       nullable: true;
       type: 'integer';
@@ -65,16 +65,34 @@ export namespace registerPatentRecord {
       nullable: false;
       type: 'timestamp';
     };
-    isGranted: {
-      displayName: 'IsGranted';
+    jurisdiction: {
+      displayName: 'Jurisdiction';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    patentId: {
-      displayName: 'PatentId';
+    meshCoverage: {
+      displayName: 'MeshCoverage';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    patentNumber: {
+      displayName: 'PatentNumber';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,12 +110,12 @@ export namespace registerPatentRecord {
   };
 
   /**
-   * Registers a new pharmaceutical patent record into the ontology, establishing its initial state and linking it to relevant drug compounds.
+   * Registers a new patent record into the ontology with jurisdiction, claims, and mesh coverage data.
    */
   export interface Params {
-    readonly assigneeName?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly claimCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly claimsCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -113,9 +131,15 @@ export namespace registerPatentRecord {
 
     readonly grantDate: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly isGranted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly jurisdiction?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly patentId: ActionParam.PrimitiveType<'string'>;
+    readonly meshCoverage?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly patentNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerPatentRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new pharmaceutical patent record into the ontology, establishing its initial state and linking it to relevant drug compounds.
+     * Registers a new patent record into the ontology with jurisdiction, claims, and mesh coverage data.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerPatentRecord.Params,
@@ -140,14 +164,14 @@ export namespace registerPatentRecord {
 }
 
 /**
- * Registers a new pharmaceutical patent record into the ontology, establishing its initial state and linking it to relevant drug compounds.
+ * Registers a new patent record into the ontology with jurisdiction, claims, and mesh coverage data.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [assigneeName]
- * @param {ActionParam.PrimitiveType<"integer">} [claimCount]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} [claimsCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -155,15 +179,18 @@ export namespace registerPatentRecord {
  * @param {ActionParam.PrimitiveType<"timestamp">} filingDate
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} grantDate
- * @param {ActionParam.PrimitiveType<"boolean">} [isGranted]
- * @param {ActionParam.PrimitiveType<"string">} patentId
+ * @param {ActionParam.PrimitiveType<"string">} [jurisdiction]
+ * @param {ActionParam.PrimitiveType<"double">} [meshCoverage]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} patentNumber
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerPatentRecord extends ActionDefinition<registerPatentRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerPatentRecord';
-    description: 'Registers a new pharmaceutical patent record into the ontology, establishing its initial state and linking it to relevant drug compounds.';
+    description: 'Registers a new patent record into the ontology with jurisdiction, claims, and mesh coverage data.';
     displayName: 'Register Patent Record';
     modifiedEntities: {
       PatentRecord: {

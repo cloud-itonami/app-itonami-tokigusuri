@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-tokigusuri
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.tokigusuripharmapatentgraph.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-tokigusuri")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 7180)
+    (:md/sha256 "8485bc0a4f5bde547064c833e217602dfcc3d3b925abd8e0c02d4a1df28d97f9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "wasm/README.md")
+    (:md/role :readme)
+    (:md/bytes 3285)
+    (:md/sha256 "e4ea837a8ac5da1088c42cc70c1c3a5f9089f49e40a35d07b4896830a82bd98c"))
+
+)

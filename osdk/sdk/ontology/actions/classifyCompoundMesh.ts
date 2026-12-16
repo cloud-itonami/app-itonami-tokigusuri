@@ -11,17 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace classifyCompoundMesh {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    casNumber: {
+      displayName: 'CasNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    classificationStatus: {
+      displayName: 'ClassificationStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    compoundName: {
+      displayName: 'CompoundName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    descriptorName: {
-      displayName: 'DescriptorName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,29 +65,35 @@ export namespace classifyCompoundMesh {
       nullable: false;
       type: 'string';
     };
-    isPrimary: {
-      displayName: 'IsPrimary';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     meshId: {
       displayName: 'MeshId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    scopeNote: {
-      displayName: 'ScopeNote';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    treeDepth: {
-      displayName: 'TreeDepth';
+    patentCount: {
+      displayName: 'PatentCount';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signalScore: {
+      displayName: 'SignalScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +110,18 @@ export namespace classifyCompoundMesh {
   };
 
   /**
-   * Assigns or updates a MeSH classification for a drug compound using the mesh method, ensuring proper hierarchical categorization.
+   * Assigns or updates the MeSH classification for a drug compound based on patent claim analysis.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly descriptorName: ActionParam.PrimitiveType<'string'>;
+    readonly casNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly classificationStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly compoundName: ActionParam.PrimitiveType<'string'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +131,15 @@ export namespace classifyCompoundMesh {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPrimary?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly meshId: ActionParam.PrimitiveType<'string'>;
 
-    readonly scopeNote?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly treeDepth: ActionParam.PrimitiveType<'integer'>;
+    readonly patentCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signalScore?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace classifyCompoundMesh {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assigns or updates a MeSH classification for a drug compound using the mesh method, ensuring proper hierarchical categorization.
+     * Assigns or updates the MeSH classification for a drug compound based on patent claim analysis.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: classifyCompoundMesh.Params,
@@ -132,32 +164,36 @@ export namespace classifyCompoundMesh {
 }
 
 /**
- * Assigns or updates a MeSH classification for a drug compound using the mesh method, ensuring proper hierarchical categorization.
+ * Assigns or updates the MeSH classification for a drug compound based on patent claim analysis.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} casNumber
+ * @param {ActionParam.PrimitiveType<"string">} [classificationStatus]
+ * @param {ActionParam.PrimitiveType<"string">} compoundName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} descriptorName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPrimary]
  * @param {ActionParam.PrimitiveType<"string">} meshId
- * @param {ActionParam.PrimitiveType<"string">} [scopeNote]
- * @param {ActionParam.PrimitiveType<"integer">} treeDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [patentCount]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [signalScore]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface classifyCompoundMesh extends ActionDefinition<classifyCompoundMesh.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'classifyCompoundMesh';
-    description: 'Assigns or updates a MeSH classification for a drug compound using the mesh method, ensuring proper hierarchical categorization.';
-    displayName: 'Classify Compound MeSH';
+    description: 'Assigns or updates the MeSH classification for a drug compound based on patent claim analysis.';
+    displayName: 'Classify Compound Mesh';
     modifiedEntities: {
-      MeshClassification: {
+      DrugCompound: {
         created: true;
         modified: false;
       };

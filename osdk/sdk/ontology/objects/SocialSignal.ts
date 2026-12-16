@@ -17,25 +17,46 @@ import type {
 
 export namespace SocialSignal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'capturedAt'
+    | 'compoundMentioned'
     | 'createdAt'
     | 'egressPermitted'
     | 'engagementCount'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'machineState'
+    | 'ontologyVerificationState'
     | 'platform'
-    | 'postedAt'
-    | 'postId'
+    | 'repositoryAnchorId'
     | 'sentimentScore'
+    | 'signalText'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly relatedCompounds: DrugCompound.ObjectSet;
+    readonly compoundRecord: $SingleLinkAccessor<DrugCompound>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapturedAt'
+     */
+    readonly capturedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompoundMentioned'
+     */
+    readonly compoundMentioned: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +96,9 @@ export namespace SocialSignal {
     /**
      *   property status: active
      *
-     *   display name: 'MachineState'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly machineState: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +108,21 @@ export namespace SocialSignal {
     /**
      *   property status: active
      *
-     *   display name: 'PostedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly postedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PostId'
-     */
-    readonly postId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SentimentScore'
      */
     readonly sentimentScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignalText'
+     */
+    readonly signalText: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface SocialSignal extends $ObjectTypeDefinition {
     strictProps: SocialSignal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SocialSignal';
-    description: 'A social media post or signal captured by the Tokigusuri social analysis pipeline, used to gauge public discourse around pharmaceutical topics.';
+    description: 'A social media or public discourse signal correlated with drug compound activity and patent trends.';
     displayName: 'Social Signal';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,36 @@ export interface SocialSignal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      relatedCompounds: $ObjectMetadata.Link<DrugCompound, true>;
+      compoundRecord: $ObjectMetadata.Link<DrugCompound, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapturedAt'
+       */
+      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompoundMentioned'
+       */
+      compoundMentioned: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +243,9 @@ export interface SocialSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MachineState'
+       *   display name: 'OntologyVerificationState'
        */
-      machineState: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +255,21 @@ export interface SocialSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PostedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      postedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PostId'
-       */
-      postId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SentimentScore'
        */
       sentimentScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignalText'
+       */
+      signalText: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

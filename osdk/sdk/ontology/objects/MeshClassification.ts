@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DrugCompound } from './DrugCompound.js';
+import type { PatentRecord } from './PatentRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +18,47 @@ import type {
 
 export namespace MeshClassification {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'compoundCount'
     | 'createdAt'
-    | 'descriptorName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPrimary'
+    | 'isCanonical'
     | 'meshId'
-    | 'scopeNote'
-    | 'treeDepth'
+    | 'meshTerm'
+    | 'ontologyVerificationState'
+    | 'patentCount'
+    | 'repositoryAnchorId'
+    | 'treeLevel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly classifiedCompounds: $SingleLinkAccessor<DrugCompound>;
+    readonly compoundRecord: $SingleLinkAccessor<DrugCompound>;
+    readonly patentRecord: $SingleLinkAccessor<PatentRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DescriptorName'
+     *   display name: 'CompoundCount'
      */
-    readonly descriptorName: $PropType['string'] | undefined;
+    readonly compoundCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +86,9 @@ export namespace MeshClassification {
     /**
      *   property status: active
      *
-     *   display name: 'IsPrimary'
+     *   display name: 'IsCanonical'
      */
-    readonly isPrimary: $PropType['boolean'] | undefined;
+    readonly isCanonical: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +98,33 @@ export namespace MeshClassification {
     /**
      *   property status: active
      *
-     *   display name: 'ScopeNote'
+     *   display name: 'MeshTerm'
      */
-    readonly scopeNote: $PropType['string'] | undefined;
+    readonly meshTerm: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TreeDepth'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly treeDepth: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PatentCount'
+     */
+    readonly patentCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TreeLevel'
+     */
+    readonly treeLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +167,7 @@ export interface MeshClassification extends $ObjectTypeDefinition {
     strictProps: MeshClassification.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MeshClassification';
-    description: 'A MeSH (Medical Subject Headings) classification node used to categorize drug compounds and patent subject matter.';
+    description: 'A MeSH descriptor classification node used to categorize drug compounds and patent coverage.';
     displayName: 'MeSH Classification';
     icon: {
       type: 'blueprint';
@@ -146,13 +176,14 @@ export interface MeshClassification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      classifiedCompounds: $ObjectMetadata.Link<DrugCompound, false>;
+      compoundRecord: $ObjectMetadata.Link<DrugCompound, false>;
+      patentRecord: $ObjectMetadata.Link<PatentRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +192,21 @@ export interface MeshClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DescriptorName'
+       *   display name: 'CompoundCount'
        */
-      descriptorName: $PropertyDef<'string', 'nullable', 'single'>;
+      compoundCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +234,9 @@ export interface MeshClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPrimary'
+       *   display name: 'IsCanonical'
        */
-      isPrimary: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCanonical: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +246,33 @@ export interface MeshClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ScopeNote'
+       *   display name: 'MeshTerm'
        */
-      scopeNote: $PropertyDef<'string', 'nullable', 'single'>;
+      meshTerm: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TreeDepth'
+       *   display name: 'OntologyVerificationState'
        */
-      treeDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PatentCount'
+       */
+      patentCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TreeLevel'
+       */
+      treeLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
